@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SortLab — Algorithm Visualizer</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ══════════════════════════ HEADER ══════════════════════════ -->
+  <header class="app-header">
+    <div class="logo">
+      <span class="logo-icon">◈</span>
+      <span class="logo-text">Sort<em>Lab</em></span>
+    </div>
+    <p class="tagline">Algorithm Visualizer</p>
+
+    <div class="header-actions">
+      <!-- Sound toggle -->
+      <button class="icon-btn" id="btn-sound" title="Toggle sound" aria-label="Toggle sound effects">
+        <span id="sound-icon">🔊</span>
+      </button>
+      <!-- Theme toggle -->
+      <button class="icon-btn" id="btn-theme" title="Toggle theme" aria-label="Toggle dark/light mode">
+        <span id="theme-icon">☀️</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════ MAIN ══════════════════════════ -->
+  <main class="app-main">
+
+    <!-- ── Controls Panel ── -->
+    <section class="controls-panel" aria-label="Controls">
+
+      <div class="control-row top-row">
+        <!-- Algorithm -->
+        <div class="control-group">
+          <label for="algorithm-select" class="control-label">Algorithm</label>
+          <div class="select-wrapper">
+            <select id="algorithm-select" aria-label="Choose sorting algorithm">
+              <optgroup label="Basic">
+                <option value="bubble">Bubble Sort</option>
+                <option value="selection">Selection Sort</option>
+                <option value="insertion">Insertion Sort</option>
+              </optgroup>
+              <optgroup label="Advanced">
+                <option value="quick">Quick Sort</option>
+                <option value="merge">Merge Sort</option>
+                <option value="heap">Heap Sort</option>
+              </optgroup>
+            </select>
+            <span class="select-arrow">▾</span>
+          </div>
+        </div>
+
+        <!-- Array Size -->
+        <div class="control-group" id="size-control-group">
+          <label for="size-slider" class="control-label">Array Size <span id="size-display">20</span></label>
+          <input type="range" id="size-slider" min="5" max="40" value="20" aria-label="Array size" />
+        </div>
+
+        <!-- Speed -->
+        <div class="control-group">
+          <label for="speed-slider" class="control-label">Speed <span id="speed-display">5</span></label>
+          <input type="range" id="speed-slider" min="1" max="10" value="5" aria-label="Animation speed" />
+        </div>
+
+        <!-- Smart Suggestion -->
+        <div class="control-group suggestion-group" id="suggestion-box">
+          <span class="control-label">Suggestion</span>
+          <div class="suggestion-chip" id="suggestion-chip">
+            <span class="chip-icon">💡</span>
+            <span id="suggestion-text">Generate array to get a tip</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="control-row btn-row">
+        <button class="btn btn-secondary" id="btn-new-array">
+          <span class="btn-icon">⟳</span> New Array
+        </button>
+        <button class="btn btn-secondary" id="btn-custom-input">
+          <span class="btn-icon">✎</span> Custom
+        </button>
+        <button class="btn btn-ghost" id="btn-prev" disabled>
+          <span class="btn-icon">◀</span> Prev
+        </button>
+        <button class="btn btn-ghost" id="btn-next" disabled>
+          Next <span class="btn-icon">▶</span>
+        </button>
+        <button class="btn btn-primary" id="btn-play" disabled>
+          <span class="btn-icon">▶</span> Play
+        </button>
+        <button class="btn btn-danger" id="btn-reset">
+          <span class="btn-icon">↺</span> Reset
+        </button>
+      </div>
+
+    </section>
+
+    <!-- ── Algorithm Description Card ── -->
+    <section class="algo-card" aria-label="Algorithm description">
+      <div class="algo-card-header">
+        <div class="algo-card-title-row">
+          <span class="algo-card-name" id="algo-card-name">Bubble Sort</span>
+          <span class="algo-card-tag" id="algo-card-tag">Comparison-based</span>
+        </div>
+        <button class="algo-card-toggle" id="algo-card-toggle" aria-expanded="true">▴ Hide</button>
+      </div>
+      <div class="algo-card-body" id="algo-card-body">
+        <p class="algo-card-text" id="algo-card-text"></p>
+        <div class="algo-card-facts">
+          <div class="algo-fact pro"><span class="fact-label">💡 Pro</span> <span id="algo-fact-pro"></span></div>
+          <div class="algo-fact con"><span class="fact-label">⚠ Con</span> <span id="algo-fact-con"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Stats & Complexity Bar ── -->
+    <section class="complexity-bar" aria-label="Complexity and live stats">
+      <div class="complexity-item">
+        <span class="complexity-label">Best</span>
+        <span class="complexity-value" id="best-case">O(n)</span>
+      </div>
+      <div class="complexity-divider"></div>
+      <div class="complexity-item">
+        <span class="complexity-label">Average</span>
+        <span class="complexity-value" id="avg-case">O(n²)</span>
+      </div>
+      <div class="complexity-divider"></div>
+      <div class="complexity-item">
+        <span class="complexity-label">Worst</span>
+        <span class="complexity-value" id="worst-case">O(n²)</span>
+      </div>
+      <div class="complexity-divider"></div>
+      <div class="complexity-item">
+        <span class="complexity-label">Space</span>
+        <span class="complexity-value" id="space-case">O(1)</span>
+      </div>
+      <div class="complexity-divider stats-sep"></div>
+      <div class="complexity-item">
+        <span class="complexity-label">Comparisons</span>
+        <span class="complexity-value stat-val" id="stat-comparisons">—</span>
+      </div>
+      <div class="complexity-divider"></div>
+      <div class="complexity-item">
+        <span class="complexity-label">Passes</span>
+        <span class="complexity-value stat-val" id="stat-passes">—</span>
+      </div>
+      <div class="complexity-divider"></div>
+      <div class="complexity-item">
+        <span class="complexity-label">Swaps</span>
+        <span class="complexity-value stat-val" id="stat-swaps">—</span>
+      </div>
+    </section>
+
+    <!-- ── Main Content: Stage + Side Panels ── -->
+    <div class="content-grid">
+
+      <!-- Visualizer Stage -->
+      <section class="visualizer-stage" aria-label="Sorting visualization">
+        <div class="bars-container" id="bars-container" role="img" aria-label="Sorting bars"></div>
+        <div class="stage-overlay" id="stage-overlay">
+          <p class="overlay-msg" id="overlay-msg">Press <strong>New Array</strong> to begin</p>
+        </div>
+      </section>
+
+      <!-- Side Panel: Code Viewer + Chart -->
+      <aside class="side-panel">
+
+        <!-- Tab bar -->
+        <div class="side-tabs" role="tablist">
+          <button class="side-tab active" id="tab-code" role="tab" aria-selected="true" aria-controls="panel-code">Code</button>
+          <button class="side-tab" id="tab-chart" role="tab" aria-selected="false" aria-controls="panel-chart">Graph</button>
+        </div>
+
+        <!-- Code Viewer Panel -->
+        <div class="side-panel-content active" id="panel-code" role="tabpanel">
+          <div class="code-viewer" id="code-viewer" aria-label="Algorithm source code">
+            <pre id="code-pre"><code id="code-display"></code></pre>
+          </div>
+          <div class="code-footer">
+            <span class="code-lang-badge">JavaScript</span>
+            <span class="code-note" id="code-highlight-note"></span>
+          </div>
+        </div>
+
+        <!-- Performance Chart Panel -->
+        <div class="side-panel-content" id="panel-chart" role="tabpanel">
+          <div class="chart-header">
+            <p class="chart-title">Final Metrics Comparison</p>
+            <p class="chart-hint">Run multiple algorithms on the same array to compare.</p>
+          </div>
+          <div class="chart-area" id="chart-area">
+            <canvas id="perf-chart" aria-label="Performance comparison chart"></canvas>
+          </div>
+          <div class="chart-legend" id="chart-legend"></div>
+          <button class="btn btn-ghost btn-sm" id="btn-clear-chart" style="margin-top:0.5rem">Clear Chart</button>
+        </div>
+
+      </aside>
+    </div>
+
+    <!-- ── Status Bar ── -->
+    <div class="status-bar">
+      <span class="status-algo" id="status-algo">—</span>
+      <span class="status-msg" id="status-msg">Generate an array to start visualizing</span>
+      <span class="status-step" id="status-step"></span>
+    </div>
+
+    <!-- ── Legend ── -->
+    <div class="legend" aria-label="Color legend">
+      <div class="legend-item"><span class="legend-dot dot-default"></span> Unsorted</div>
+      <div class="legend-item"><span class="legend-dot dot-compare"></span> Comparing</div>
+      <div class="legend-item"><span class="legend-dot dot-swap"></span> Swapping</div>
+      <div class="legend-item"><span class="legend-dot dot-sorted"></span> Sorted</div>
+      <div class="legend-item"><span class="legend-dot dot-pivot"></span> Pivot</div>
+      <div class="legend-item"><span class="legend-dot dot-merge"></span> Merging</div>
+    </div>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>SortLab v3 · Drag bars to rearrange ·
+      <span class="kbd-hint">← →</span> step &nbsp;
+      <span class="kbd-hint">Space</span> play &nbsp;
+      <span class="kbd-hint">R</span> reset &nbsp;
+      <span class="kbd-hint">S</span> sound &nbsp;
+      <span class="kbd-hint">T</span> theme
+    </p>
+  </footer>
+
+  <!-- ══════════════════════════ CUSTOM INPUT MODAL ══════════════════════════ -->
+  <div class="modal-backdrop" id="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 class="modal-title" id="modal-title">✎ Custom Array Input</h2>
+        <button class="modal-close" id="modal-close" aria-label="Close">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-hint">Enter comma-separated integers (1–999, max 40 values).</p>
+        <p class="modal-hint-ex">Example: <code>42, 15, 78, 3, 56, 23, 91, 8</code></p>
+        <textarea id="custom-input-field" class="custom-textarea" placeholder="e.g. 42, 15, 78, 3, 56, 23"
+          rows="4" spellcheck="false" aria-label="Custom array values"></textarea>
+        <p class="input-error" id="input-error" aria-live="polite"></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" id="modal-cancel">Cancel</button>
+        <button class="btn btn-primary" id="modal-apply">Apply Array</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
